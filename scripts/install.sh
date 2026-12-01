@@ -60,13 +60,23 @@ load_env() {
   source "${ENV_FILE}"
   set +a
 
-  local var missing=()
+  local var value missing=()
   for var in "${REQUIRED_VARS[@]}"; do
     [[ -n "${!var:-}" ]] || missing+=("${var}")
   done
   if (( ${#missing[@]} > 0 )); then
     die "Missing values in ${ENV_FILE}: ${missing[*]}. See .env.example."
   fi
+
+  # Keycloak runs in FIPS mode, which needs passwords of at least 14 characters.
+  # The chart doesn't allow the characters " ' \ ; in passwords.
+  for var in KEYCLOAK_ADMIN_PASSWORD H2OGPTE_ADMIN_PASSWORD; do
+    value="${!var}"
+    (( ${#value} >= 14 )) || die "${var} in ${ENV_FILE} must have at least 14 characters."
+    case "${value}" in
+      *[\"\'\\\;]*) die "${var} in ${ENV_FILE} must not contain any of these characters: \" ' \\ ;" ;;
+    esac
+  done
 }
 
 # Create or update a secret with one key.
