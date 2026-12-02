@@ -30,10 +30,6 @@ global:
           value: "true"
           effect: NoSchedule
 
-  # Delete the persistent volume claims when the release is uninstalled.
-  pvcAnnotations:
-    "helm.sh/resource-policy": delete
-
   imagePullSecrets:
     - h2oai-registry
 

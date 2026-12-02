@@ -2,6 +2,8 @@
 
 Turn company documents into a private knowledge base with cited AI answers, using H2O Enterprise h2oGPTe on OpenShift and a model served by OpenShift AI.
 
+This quickstart uses AI to analyze data and answer questions.
+
 ## Table of contents
 
 - [Detailed description](#detailed-description)
@@ -187,13 +189,13 @@ cd h2o-knowledge-mgmt
 
 ### Configure the installation
 
-Copy the example settings file and add your H2O credentials:
+Copy the example settings file, then add your H2O credentials and choose your passwords:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env`. All H2O variables must be set; the installation script stops if one is missing. `.env.example` contains the default values.
+Edit `.env`. All variables must be set; the installation script stops if one is empty. `.env.example` contains the default values, and leaves the credentials, the license, and the passwords empty for you to fill in.
 
 | Variable | Description | Default in `.env.example` |
 | --- | --- | --- |
@@ -202,10 +204,10 @@ Edit `.env`. All H2O variables must be set; the installation script stops if one
 | `H2OGPTE_LICENSE` | h2oGPTe license key, from your trial email | Empty: you must set it |
 | `H2O_CHART_VERSION` | Version of the H2O AI Cloud Helm chart that installs h2oGPTe | `5.2.1` |
 | `NAMESPACE` | Namespace for h2oGPTe | `h2o-knowledge-mgmt` |
-| `KEYCLOAK_ADMIN_PASSWORD` | Password of the Keycloak administrator | A test password |
-| `H2OGPTE_ADMIN_PASSWORD` | Password of the h2oGPTe admin user `test` that the installation creates | A test password |
+| `KEYCLOAK_ADMIN_PASSWORD` | Password of the Keycloak administrator | Empty: you must set it |
+| `H2OGPTE_ADMIN_PASSWORD` | Password of the h2oGPTe admin user `test` that the installation creates | Empty: you must set it |
 
-The default passwords are for testing only. Set your own passwords if other people can reach the h2oGPTe URL.
+Choose your own passwords. Each password must have at least 14 characters, and can't contain any of these characters: `"` `'` `\` `;`. The installation script checks these rules before it changes anything on the cluster.
 
 `.env` is excluded from Git. Don't commit it, because it contains your credentials.
 
